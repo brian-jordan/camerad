@@ -34,9 +34,7 @@ pub struct FramePublisher {
 
 impl FramePublisher {
     /// `pool_frames` is how many frames the shared memory pool holds. A frame
-    /// stays in the pool until every subscriber has dropped it. `frame_rate`
-    /// is the configured capture rate, sent with each frame so subscribers such
-    /// as encoders can use it.
+    /// stays in the pool until every subscriber has dropped it.
     pub fn new(
         session: &Session,
         key_expr: &str,
