@@ -83,7 +83,14 @@ fn main() -> Result<()> {
     // Random per run, so frames can be told apart after a restart resets the
     // sequence.
     let session_id: u64 = rand::random();
-    let publisher = FramePublisher::new(&session, FULL_FRAME_KEY, layout, POOL_FRAMES, session_id)?;
+    let publisher = FramePublisher::new(
+        &session,
+        FULL_FRAME_KEY,
+        layout,
+        args.frame_rate,
+        POOL_FRAMES,
+        session_id,
+    )?;
     info!(
         key = FULL_FRAME_KEY,
         namespace = args.namespace.as_deref().unwrap_or(""),
@@ -91,6 +98,7 @@ fn main() -> Result<()> {
         sensor_id = args.sensor_id,
         width = layout.width,
         height = layout.height,
+        frame_rate = args.frame_rate,
         stride = layout.stride,
         bytes = layout.size(),
         "publishing"

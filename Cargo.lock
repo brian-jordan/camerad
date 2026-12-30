@@ -438,7 +438,7 @@ checksum = "e0921b3876b3a1df8a1c9f912e7f94342458022c2e84288015893d83c4d62a79"
 [[package]]
 name = "clover-apis"
 version = "0.1.0"
-source = "git+ssh://git@github.com/brian-jordan/clover-apis.git#8a6ef17ed7390af1386814f8b2da31f2f4f96f93"
+source = "git+ssh://git@github.com/brian-jordan/clover-apis.git#cb766eac7fe0bc0b056145737253d8c4cf1fdcf8"
 dependencies = [
  "prost",
  "prost-build",
