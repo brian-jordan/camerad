@@ -9,7 +9,7 @@ use zenoh::Wait;
 
 use camerad::argus::{ArgusCamera, ArgusConfig};
 use camerad::publisher::{FramePublisher, Outcome};
-use camerad::{FULL_FRAME_KEY, POOL_FRAMES, clock};
+use camerad::{FULL_FRAME_KEY, POOL_FRAMES, clock, zenoh_config};
 
 /// How long to wait for a frame before warning that the camera is silent.
 const FRAME_TIMEOUT: Duration = Duration::from_secs(1);
@@ -69,13 +69,7 @@ fn main() -> Result<()> {
     })?;
     let layout = camera.layout();
 
-    // Zenoh's default peer config finds the other services on this machine.
-    let mut config = zenoh::Config::default();
-    if let Some(namespace) = &args.namespace {
-        config
-            .insert_json5("namespace", &format!("{namespace:?}"))
-            .map_err(|e| anyhow!("setting Zenoh namespace {namespace:?}: {e}"))?;
-    }
+    let config = zenoh_config::load(args.namespace.as_deref())?;
     let session = zenoh::open(config)
         .wait()
         .map_err(|e| anyhow!("opening Zenoh session: {e}"))?;

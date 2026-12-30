@@ -6,6 +6,7 @@ pub mod argus;
 pub mod clock;
 pub mod layout;
 pub mod publisher;
+pub mod zenoh_config;
 
 /// Key for full-size frames. A deployment can prefix it with a Zenoh
 /// namespace.
