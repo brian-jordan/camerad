@@ -28,16 +28,20 @@ pub struct FramePublisher {
     publisher: Publisher<'static>,
     provider: ShmProvider<PosixShmProviderBackend>,
     layout: FrameLayout,
+    frame_rate: u32,
     session_id: u64,
 }
 
 impl FramePublisher {
     /// `pool_frames` is how many frames the shared memory pool holds. A frame
-    /// stays in the pool until every subscriber has dropped it.
+    /// stays in the pool until every subscriber has dropped it. `frame_rate`
+    /// is the configured capture rate, sent with each frame so subscribers such
+    /// as encoders can use it.
     pub fn new(
         session: &Session,
         key_expr: &str,
         layout: FrameLayout,
+        frame_rate: u32,
         pool_frames: usize,
         session_id: u64,
     ) -> Result<Self> {
@@ -56,6 +60,7 @@ impl FramePublisher {
             publisher,
             provider,
             layout,
+            frame_rate,
             session_id,
         })
     }
@@ -91,6 +96,7 @@ impl FramePublisher {
             capture_time_ns,
             publish_time_ns: clock::monotonic_ns(),
             publish_wall_time_ns: clock::realtime_ns(),
+            frame_rate: self.frame_rate,
         };
         self.publisher
             .put(buf)

@@ -28,7 +28,8 @@ fn subscriber_receives_frame_with_metadata() {
     let sub_session = peer("connect/endpoints");
     let subscriber = sub_session.declare_subscriber("test/frame").wait().unwrap();
     let layout = FrameLayout::nv12(64, 32, 64).unwrap();
-    let publisher = FramePublisher::new(&pub_session, "test/frame", layout, 4, 0xC0FFEE).unwrap();
+    let publisher =
+        FramePublisher::new(&pub_session, "test/frame", layout, 24, 4, 0xC0FFEE).unwrap();
 
     // Frames published before the subscription reaches the publisher are lost,
     // so keep publishing until one arrives.
@@ -53,6 +54,7 @@ fn subscriber_receives_frame_with_metadata() {
         (64, 32, 64)
     );
     assert_eq!(metadata.format(), PixelFormat::Nv12);
+    assert_eq!(metadata.frame_rate, 24);
     assert_eq!(metadata.capture_time_ns, 1_000 + metadata.sequence);
     assert!(metadata.publish_time_ns > 0 && metadata.publish_wall_time_ns > 0);
 
